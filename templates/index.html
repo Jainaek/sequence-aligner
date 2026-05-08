@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sequence Alignment Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>DNA Sequence Alignment Tool</h1>
+
+<form method="POST">
+    <label>Sequence 1:</label>
+    <input type="text" name="seq1" required>
+
+    <label>Sequence 2:</label>
+    <input type="text" name="seq2" required>
+
+    <label>Match Score:</label>
+    <input type="number" name="match" value="1" required>
+
+    <label>Mismatch Score:</label>
+    <input type="number" name="mismatch" value="-1" required>
+
+    <label>Gap Penalty:</label>
+    <input type="number" name="gap" value="-2" required>
+
+    <button type="submit">Run Alignment</button>
+</form>
+
+{% if global_matrix %}
+
+<h2>Global Alignment Matrix</h2>
+<table>
+    {% for row in global_matrix %}
+    <tr>
+        {% for cell in row %}
+        <td>{{ cell }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Local Alignment Matrix</h2>
+<p><b>Best Local Score: {{ best_local_score }}</b></p>
+
+<table>
+    {% for row in local_matrix %}
+    <tr>
+        {% for cell in row %}
+        <td>{{ cell }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+{% endif %}
+
+</body>
+</html>
